@@ -36,7 +36,6 @@ double convert_from_binary_to_decimal(uint64_t sign, uint64_t exponenta, uint64_
 
 void print_bit_doubles(double x)
 {
-	cout << "Исходное число: " << x << endl;
 	
 	uint64_t bits;
 	
@@ -64,12 +63,15 @@ void print_bit_doubles(double x)
 	cout << endl;
 	
 	uint64_t mantissa = bits & 0xFFFFFFFFFFFFFULL;
-	cout << "\nМантисса: " << mantissa;
-	cout << endl << endl;
+	cout << " Мантисса: " << mantissa;
+	cout << endl ;
 	
 	double res = convert_from_binary_to_decimal(sign,exponenta_memory,mantissa);
 	
-	cout << "Результат после расчёта знака + экспонента + мантисса: " << res << endl;
+	cout << "cout:" << x<< endl;
+	printf("Original %f\n", x);
+	printf("Restored %f\n", res);
+	printf("Restored %.30E\n", x);
 }
 
 int main()
@@ -82,9 +84,9 @@ int main()
 	int i_1 = 1;
 	while(true)
 	{
-		//cout << "Последовательность: 1 + 1/(10^n):" << " Шаг: " << i_1 << endl;
+		cout << "Последовательность: 1 + 1/(10^n):" << " Шаг: " << i_1 << endl;
 		res_1 = 1.0 + 1.0 / pow(10.0,i_1);
-		cout << "ORIGINAL NUMBER: " << setprecision(20) <<res_1 << endl;
+		cout << "ORIGINAL NUMBER: " << setprecision(16) <<res_1 << endl;
 		print_bit_doubles(res_1);
 		if(res_1 == 1.0)
 		{
@@ -99,9 +101,9 @@ int main()
 	int i_2 = 1;
 	while(true)
 	{
-		//cout << "Последовательность: 1 + 1/(2^k):" << " Шаг: " << i_2 << endl;
+		cout << "Последовательность: 1 + 1/(2^k):" << " Шаг: " << i_2 << endl;
 		res_2 = 1.0 + 1.0 / pow(2.0,i_2);
-		cout << "ORIGINAL NUMBER: " << setprecision(20) << res_2 << endl;
+		cout << "ORIGINAL NUMBER: " << setprecision(16) << res_2 << endl;
 		print_bit_doubles(res_2);
 		if(res_2 == 1.0)
 		{
